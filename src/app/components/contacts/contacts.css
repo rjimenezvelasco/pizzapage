@@ -1,0 +1,48 @@
+/* Estilos para el Formulario de Contacto */
+
+.modern-form-card {
+    /* Sombra más pronunciada para el efecto flotante */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px; /* Bordes redondeados */
+}
+
+.text-primary {
+    color: #007bff !important; /* Color azul primario de Bootstrap (o tu color de marca) */
+}
+
+/* Estilo para los campos de entrada */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* Estilo para el botón de envío */
+.custom-submit-btn {
+    background-color: #dc3545; /* Un rojo atractivo */
+    border-color: #dc3545;
+    border-radius: 8px;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.custom-submit-btn:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+/* Estilo para el botón deshabilitado */
+.custom-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Estilo para los mensajes de error */
+.invalid-feedback {
+    font-size: 0.85em;
+    margin-top: 5px;
+}

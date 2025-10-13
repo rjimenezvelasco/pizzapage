@@ -1,1 +1,96 @@
-<p>contacts works!</p>
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-lg border-0 modern-form-card">
+        <div class="card-body p-5">
+          <h2 class="card-title text-center text-primary mb-4">Contáctanos</h2>
+          <p class="text-center mb-4 text-muted">Estamos listos para atender tus pedidos y consultas.</p>
+
+          <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
+
+            <div class="row mb-3">
+              <div class="col-md-6 mb-3">
+                <label for="nombreCompleto" class="form-label">Nombre Completo <span class="text-danger">*</span></label>
+                <input type="text" id="nombreCompleto" class="form-control" formControlName="nombreCompleto" placeholder="Ej: Juan Pérez">
+                @if (f['nombreCompleto'].invalid && f['nombreCompleto'].touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (f['nombreCompleto'].errors?.['required']) {
+                      <div>El nombre es obligatorio.</div>
+                    }
+                    @if (f['nombreCompleto'].errors?.['minlength']) {
+                      <div>Mínimo 3 caracteres.</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="correo" class="form-label">Correo Electrónico <span class="text-danger">*</span></label>
+                <input type="email" id="correo" class="form-control" formControlName="correo" placeholder="Ej: correo@ejemplo.com">
+                @if (f['correo'].invalid && f['correo'].touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (f['correo'].errors?.['required']) {
+                      <div>El correo es obligatorio.</div>
+                    }
+                    @if (f['correo'].errors?.['email']) {
+                      <div>El formato no es válido.</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6 mb-3">
+                <label for="telefono" class="form-label">Teléfono (Opcional)</label>
+                <input type="tel" id="telefono" class="form-control" formControlName="telefono" placeholder="Ej: 70012345">
+                @if (f['telefono'].invalid && f['telefono'].touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (f['telefono'].errors?.['pattern']) {
+                      <div>Solo se permiten dígitos numéricos.</div>
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="asunto" class="form-label">Asunto <span class="text-danger">*</span></label>
+                <input type="text" id="asunto" class="form-control" formControlName="asunto" placeholder="Ej: Consulta sobre pedidos">
+                @if (f['asunto'].invalid && f['asunto'].touched) {
+                  <div class="invalid-feedback d-block">
+                    @if (f['asunto'].errors?.['required']) {
+                      <div>El asunto es obligatorio.</div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="mensaje" class="form-label">Mensaje <span class="text-danger">*</span></label>
+              <textarea id="mensaje" class="form-control" formControlName="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+              @if (f['mensaje'].invalid && f['mensaje'].touched) {
+                <div class="invalid-feedback d-block">
+                  @if (f['mensaje'].errors?.['required']) {
+                    <div>El mensaje es obligatorio.</div>
+                  }
+                  @if (f['mensaje'].errors?.['minlength']) {
+                    <div>Mínimo 10 caracteres.</div>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg custom-submit-btn" [disabled]="!contactoForm.valid">
+                Enviar Mensaje
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

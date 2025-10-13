@@ -1,0 +1,22 @@
+/* Estilos personalizados para las tarjetas */
+
+/* Garantiza que la imagen tenga una altura fija y cubra el área */
+.custom-card-img {
+    height: 200px; /* Altura fija para todas las imágenes */
+    object-fit: cover; /* Recorta la imagen para que cubra la altura y el ancho */
+    width: 100%; /* Asegura el ancho completo */
+    border-top-left-radius: var(--bs-card-border-radius);
+    border-top-right-radius: var(--bs-card-border-radius);
+}
+
+/* Opcional: Estilo sutil de sombra y hover */
+.card:hover {
+    transform: translateY(-5px); /* Pequeño desplazamiento hacia arriba al pasar el ratón */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Opcional: Para una mejor separación entre el contenido de la tarjeta y los botones */
+.card-body p {
+    flex-grow: 1; /* Permite que el párrafo ocupe el espacio restante antes del mt-auto */
+}

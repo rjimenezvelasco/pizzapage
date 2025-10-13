@@ -1,0 +1,32 @@
+/* Estilos para el componente About Us */
+
+/* Contenedor de la sección para un espaciado consistente */
+#about-us {
+    background-color: #f8f9fa; /* Fondo claro para destacar el contenido */
+    border-radius: 10px;
+}
+
+/* Estilo personalizado para la imagen */
+.custom-img {
+    /* Altura máxima para evitar que la imagen sea excesivamente grande */
+    max-height: 500px;
+    /* Asegura que la imagen se mantenga responsiva y bien escalada */
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Efecto hover sutil para los enlaces de redes sociales */
+.social-icon {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-icon:hover {
+    background-color: #dc3545; /* Color rojo de Bootstrap (peligro/principal) */
+    color: white !important;
+    border-color: #dc3545;
+}
+
+/* Clases de texto personalizadas para destacar */
+.text-primary {
+    color: #b33939 !important; /* Un rojo más de pizza, si se desea */
+}
